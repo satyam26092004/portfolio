@@ -1,0 +1,77 @@
+.cursorDot,
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  backface-visibility: hidden;
+  will-change: transform;
+  transform: translate3d(-100px, -100px, 0);
+}
+
+.cursorDot {
+  background-color: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+  margin-top: -3px;
+  margin-left: -3px;
+  transition: transform 0.05s linear, width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+.cursorRing {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.15), inset 0 0 8px rgba(0, 240, 255, 0.15);
+  margin-top: -16px;
+  margin-left: -16px;
+  transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1), width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Hidden state (touch devices or window leave) */
+.cursorHidden {
+  opacity: 0;
+}
+
+/* Clicking state */
+.cursorClicked.cursorDot {
+  transform: scale(0.6);
+  background-color: #ff00ff;
+  box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+}
+
+.cursorClicked.cursorRing {
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  margin-left: -12px;
+  border-color: #ff00ff;
+  box-shadow: 0 0 12px rgba(255, 0, 255, 0.4), inset 0 0 12px rgba(255, 0, 255, 0.4);
+}
+
+/* Hovering links/buttons state */
+.cursorLinkHovered.cursorDot {
+  transform: scale(1.5);
+  background-color: #dfff00;
+  box-shadow: 0 0 10px #dfff00, 0 0 20px #dfff00;
+}
+
+.cursorLinkHovered.cursorRing {
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  margin-left: -24px;
+  border-color: #dfff00;
+  background-color: rgba(223, 255, 0, 0.05);
+  box-shadow: 0 0 15px rgba(223, 255, 0, 0.25), inset 0 0 15px rgba(223, 255, 0, 0.2);
+}
+
+@media (hover: none) {
+  .cursorDot,
+  .cursorRing {
+    display: none;
+  }
+}
